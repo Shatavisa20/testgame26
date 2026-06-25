@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+<meta http-equiv="Pragma" content="no-cache" />
+<meta http-equiv="Expires" content="0" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="theme-color" content="#050a14" />
+<meta name="format-detection" content="telephone=no" />
+<title>S+T Connections – USI S&T Day 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+
+html,body{
+  width:100%;
+  min-height:100vh;
+  background:#050a14;
+  overflow-x:hidden;
+  -webkit-text-size-adjust:100%;
+  -webkit-tap-highlight-color:transparent;
+}
+
+body{
+  font-family:'Rajdhani',sans-serif;
+  color:#e8edf5;
+  min-height:100vh;
+  padding:1rem 1rem 2rem;
+  background-image:
+    radial-gradient(ellipse 700px 500px at 85% 10%, rgba(134,216,74,0.1) 0%, transparent 55%),
+    radial-gradient(ellipse 600px 500px at 10% 90%, rgba(40,120,200,0.08) 0%, transparent 55%);
+  background-attachment:fixed;
+}
+
+.container{
+  max-width:600px;
+  margin:0 auto;
+  width:100%;
+}
+
+.screen{display:none;}
+.screen.active{display:block;}
+
+/* ── HEADER ── */
+.hero-header{
+  text-align:center;
+  padding:0.5rem 0 1.25rem;
+  margin-bottom:1.25rem;
+  border-bottom:0.5px solid rgba(134,216,74,0.2);
+  position:relative;
+}
+.hero-header::after{
+  content:'';position:absolute;bottom:-1px;left:50%;transform:translateX(-50%);
+  width:60px;height:2px;background:#86d84a;
+}
+.st-badge{
+  display:inline-flex;align-items:center;justify-content:center;
+  border:2.5px solid #86d84a;padding:6px 14px;
+  font-family:'Orbitron',sans-serif;
+  font-size:24px;font-weight:900;color:#fff;
+  letter-spacing:2px;position:relative;margin-bottom:14px;
+}
+.st-badge::before,.st-badge::after{
+  content:'';position:absolute;width:10px;height:10px;
+  border-color:#86d84a;border-style:solid;
+}
+.st-badge::before{top:-4px;left:-4px;border-width:2.5px 0 0 2.5px;}
+.st-badge::after{bottom:-4px;right:-4px;border-width:0 2.5px 2.5px 0;}
+.st-plus{color:#86d84a;}
+.hero-title{
+  font-family:'Orbitron',sans-serif;
+  font-size:30px;font-weight:800;color:#fff;letter-spacing:0.06em;
+  line-height:1;margin-bottom:8px;text-transform:uppercase;
+}
+.hero-sub{
+  font-size:11px;color:#86d84a;letter-spacing:0.25em;
+  text-transform:uppercase;font-weight:600;
+}
+
+/* ── RULES ── */
+.rules-section{margin-bottom:1.25rem;}
+.rules-label{
+  font-size:9px;color:rgba(255,255,255,0.4);
+  letter-spacing:0.2em;text-transform:uppercase;font-weight:500;
+  text-align:center;margin-bottom:10px;
+}
+.rules-list{
+  display:grid;grid-template-columns:1fr 1fr;gap:6px 16px;
+  max-width:420px;margin:0 auto;
+}
+.rule{
+  display:flex;align-items:center;gap:8px;
+  font-size:12px;color:rgba(255,255,255,0.6);
+  padding:4px 0;
+}
+.rule-icon{
+  width:14px;height:14px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  color:rgba(134,216,74,0.7);font-size:14px;
+}
+
+/* ── PREVIEW ── */
+.preview{
+  background:rgba(10,19,34,0.5);
+  border:0.5px solid rgba(134,216,74,0.15);
+  border-radius:8px;
+  padding:14px;margin-bottom:1.25rem;
+}
+.preview-label{
+  font-size:10px;color:#86d84a;letter-spacing:0.18em;
+  text-transform:uppercase;font-weight:600;margin-bottom:10px;text-align:center;
+}
+.cat-dots{display:flex;align-items:center;gap:10px;justify-content:space-around;}
+.cat-dot{
+  width:24px;height:24px;border-radius:50%;
+  border:2px solid currentColor;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Orbitron',sans-serif;font-size:11px;font-weight:700;
+}
+
+/* ── ENTRY FORM ── */
+.entry-block{max-width:420px;margin:0 auto;}
+.entry-label{
+  display:block;font-size:10px;color:#86d84a;
+  letter-spacing:0.18em;text-transform:uppercase;
+  margin-bottom:8px;font-weight:600;text-align:center;
+}
+.entry-input{
+  width:100%;padding:13px 16px;font-size:16px;
+  background:rgba(255,255,255,0.04);
+  border:0.5px solid rgba(134,216,74,0.3);
+  border-radius:8px;
+  color:#fff;outline:none;font-family:'Rajdhani',sans-serif;
+  font-weight:600;letter-spacing:0.03em;text-align:center;
+  transition:border-color 0.15s,background 0.15s;
+  margin-bottom:14px;
+  -webkit-appearance:none;
+}
+.entry-input::placeholder{color:rgba(255,255,255,0.3);font-weight:400;}
+.entry-input:focus{border-color:#86d84a;background:rgba(134,216,74,0.06);}
+
+.btn-go{
+  width:100%;padding:14px;font-size:15px;font-weight:700;
+  background:#86d84a;color:#050a14;border:none;
+  border-radius:8px;cursor:pointer;
+  font-family:'Orbitron',sans-serif;
+  transition:background 0.15s,transform 0.1s;
+  letter-spacing:0.15em;text-transform:uppercase;
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  -webkit-appearance:none;
+}
+.btn-go:active{transform:scale(0.98);}
+
+.ready-line{
+  text-align:center;margin-top:18px;
+  font-size:10px;color:rgba(255,255,255,0.35);
+  letter-spacing:0.2em;text-transform:uppercase;
+}
+.pulse{
+  width:6px;height:6px;border-radius:50%;background:#86d84a;
+  display:inline-block;margin-right:6px;vertical-align:1px;
+  animation:pulse 1.6s ease-in-out infinite;
+}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.3}}
+
+/* ── GAME ── */
+.game-bar{
+  background:rgba(7,14,28,0.7);
+  border:0.5px solid rgba(134,216,74,0.25);
+  border-radius:8px;
+  padding:10px 14px;margin-bottom:12px;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:8px;
+}
+.team-pill{
+  display:flex;align-items:center;gap:6px;
+  background:rgba(134,216,74,0.12);
+  border:0.5px solid rgba(134,216,74,0.4);
+  border-radius:20px;padding:4px 12px;
+  font-size:13px;color:#86d84a;font-weight:600;
+  min-width:0;
+}
+.team-pill span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:160px;}
+.timer-pill{
+  display:flex;align-items:center;gap:6px;
+  font-family:'Orbitron',sans-serif;
+  font-size:14px;color:#fff;font-weight:500;letter-spacing:0.05em;
+  flex-shrink:0;
+}
+.timer-val{color:#86d84a;}
+
+.game-instr{
+  font-size:12px;color:rgba(255,255,255,0.6);
+  text-align:center;margin-bottom:12px;letter-spacing:0.04em;font-weight:500;
+}
+.game-instr strong{color:#86d84a;font-weight:700;}
+
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px;}
+.tile{
+  background:rgba(15,26,46,0.95);
+  border:1px solid rgba(134,216,74,0.2);
+  border-radius:8px;
+  height:70px;display:flex;align-items:center;justify-content:center;
+  font-family:'Orbitron',sans-serif;
+  font-size:11px;font-weight:700;text-align:center;
+  cursor:pointer;color:#fff;
+  transition:background 0.12s,border-color 0.12s,transform 0.08s,box-shadow 0.12s;
+  user-select:none;-webkit-user-select:none;padding:6px;line-height:1.2;
+  text-transform:uppercase;letter-spacing:0.06em;
+  -webkit-tap-highlight-color:transparent;
+}
+.tile.selected{
+  background:#86d84a;border-color:#86d84a;color:#050a14;
+  transform:scale(0.96);box-shadow:0 0 12px rgba(134,216,74,0.5);
+}
+.tile.shake{animation:stsh 0.4s;}
+@keyframes stsh{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+
+.solved-banner{border-radius:8px;padding:10px 14px;margin-bottom:6px;}
+.cat-label{font-family:'Orbitron',sans-serif;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.12em;opacity:0.95;margin-bottom:4px;}
+.cat-words{font-family:'Rajdhani',sans-serif;font-size:13px;font-weight:600;letter-spacing:0.04em;}
+
+.retry-bar{
+  background:rgba(134,216,74,0.06);
+  border:0.5px solid rgba(134,216,74,0.25);
+  border-radius:8px;
+  padding:8px 14px;font-size:12px;color:rgba(255,255,255,0.65);
+  text-align:center;margin-bottom:12px;font-weight:500;letter-spacing:0.05em;
+}
+.retry-count{font-family:'Orbitron',sans-serif;font-weight:700;color:#86d84a;font-size:14px;background:rgba(134,216,74,0.12);padding:2px 10px;border-radius:10px;margin-left:6px;}
+
+.actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;}
+.btn{
+  padding:9px 18px;font-size:12px;
+  font-family:'Orbitron',sans-serif;font-weight:600;
+  background:rgba(255,255,255,0.04);color:#e8edf5;
+  border:0.5px solid rgba(255,255,255,0.2);
+  border-radius:8px;cursor:pointer;
+  transition:background 0.12s,border-color 0.12s,transform 0.08s;
+  letter-spacing:0.08em;text-transform:uppercase;
+  -webkit-appearance:none;
+}
+.btn:active{transform:scale(0.97);}
+.btn-primary{background:#86d84a;color:#050a14;border-color:#86d84a;font-weight:700;}
+
+#toast{
+  position:fixed;top:14px;left:50%;transform:translateX(-50%);
+  background:#86d84a;color:#050a14;
+  padding:9px 22px;border-radius:20px;font-size:13px;font-weight:700;
+  opacity:0;transition:opacity 0.2s;pointer-events:none;z-index:99;
+  font-family:'Orbitron',sans-serif;letter-spacing:0.05em;
+  white-space:nowrap;
+}
+#toast.show{opacity:1;}
+
+/* ── RESULT ── */
+.result-hero{
+  position:relative;background:rgba(7,14,28,0.7);
+  border:0.5px solid rgba(134,216,74,0.3);
+  border-radius:12px;
+  padding:1.5rem 1.25rem;text-align:center;margin-bottom:1rem;overflow:hidden;
+}
+.result-hero::before{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(circle at 50% -10%, rgba(134,216,74,0.25) 0%, transparent 55%);
+}
+.result-content{position:relative;z-index:2;}
+.result-emoji{font-size:46px;margin-bottom:8px;}
+.result-team{font-family:'Orbitron',sans-serif;font-size:20px;font-weight:700;color:#86d84a;letter-spacing:0.04em;margin-bottom:4px;}
+.result-line{font-size:13px;color:rgba(255,255,255,0.65);letter-spacing:0.04em;}
+
+.stats-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:1.25rem;}
+.stat-card{
+  background:rgba(10,19,34,0.7);
+  border:0.5px solid rgba(134,216,74,0.25);
+  border-radius:8px;padding:12px 14px;
+}
+.stat-label{font-size:10px;color:#86d84a;text-transform:uppercase;letter-spacing:0.12em;margin-bottom:5px;font-weight:600;}
+.stat-value{font-family:'Orbitron',sans-serif;font-size:17px;font-weight:700;color:#fff;letter-spacing:0.04em;}
+
+.cats-revealed h3{font-family:'Orbitron',sans-serif;font-size:11px;color:#86d84a;text-transform:uppercase;letter-spacing:0.12em;margin-bottom:10px;font-weight:600;}
+
+/* ── SCREENSHOT PROMPT ── */
+.screenshot-prompt{
+  background:linear-gradient(135deg, rgba(134,216,74,0.15) 0%, rgba(134,216,74,0.05) 100%);
+  border:1px solid rgba(134,216,74,0.4);
+  border-radius:8px;
+  padding:14px 16px;
+  margin-bottom:1.25rem;
+  display:flex;
+  align-items:center;
+  gap:14px;
+  position:relative;
+  overflow:hidden;
+}
+.screenshot-prompt::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:radial-gradient(circle at 100% 0%, rgba(134,216,74,0.15) 0%, transparent 50%);
+  pointer-events:none;
+}
+.sp-icon{
+  font-size:28px;
+  flex-shrink:0;
+  filter:drop-shadow(0 0 8px rgba(134,216,74,0.4));
+}
+.sp-text{
+  display:flex;
+  flex-direction:column;
+  gap:3px;
+  position:relative;
+  z-index:2;
+}
+.sp-text strong{
+  font-family:'Orbitron',sans-serif;
+  font-size:13px;
+  font-weight:700;
+  color:#86d84a;
+  letter-spacing:0.08em;
+  text-transform:uppercase;
+}
+.sp-text span{
+  font-size:12px;
+  color:rgba(255,255,255,0.75);
+  line-height:1.4;
+  font-weight:500;
+}
+
+/* ── MOBILE ── */
+@media (max-width: 600px) {
+  body { padding: 0.75rem 0.75rem 2rem; }
+  .hero-title { font-size: 26px; }
+  .st-badge { font-size: 22px; padding: 5px 12px; }
+  .tile { height: 60px; font-size: 10px; }
+  .grid { gap: 6px; }
+  .rules-list { grid-template-columns: 1fr; max-width: 280px; }
+  .game-bar { padding: 8px 12px; }
+  .team-pill { font-size: 12px; padding: 3px 10px; }
+  .team-pill span { max-width: 120px; }
+  .timer-pill { font-size: 13px; }
+  .btn { padding: 8px 14px; font-size: 11px; }
+  .actions { gap: 6px; }
+  .stat-value { font-size: 15px; }
+  .result-emoji { font-size: 40px; }
+  .result-team { font-size: 17px; }
+}
+
+@media (max-width: 380px) {
+  .tile { height: 54px; font-size: 9px; padding: 4px; }
+  .hero-title { font-size: 22px; }
+  .actions .btn { padding: 7px 10px; }
+}
+
+/* Desktop hover only */
+@media (hover: hover) {
+  .tile:hover{border-color:rgba(134,216,74,0.6);background:rgba(22,42,71,0.95);box-shadow:0 0 0 1px rgba(134,216,74,0.2);}
+  .btn:hover{background:rgba(255,255,255,0.09);border-color:rgba(255,255,255,0.4);}
+  .btn-go:hover{background:#9ae05e;}
+  .btn-primary:hover{background:#9ae05e;border-color:#9ae05e;}
+}
+</style>
+</head>
+<body>
+<div class="container">
+<div id="toast"></div>
+
+<!-- ENTRY -->
+<div id="entry-screen" class="screen active">
+  <div class="hero-header">
+    <div class="st-badge">S<span class="st-plus">+</span>T</div>
+    <div class="hero-title">Connections</div>
+    <div class="hero-sub">USI S&amp;T Day &middot; Jun 26, 2026</div>
+  </div>
+
+  <div class="rules-section">
+    <div class="rules-label">How to play</div>
+    <div class="rules-list">
+      <div class="rule"><span class="rule-icon">▦</span>20 words, 5 groups of 4</div>
+      <div class="rule"><span class="rule-icon">◉</span>Tap 4 that share something</div>
+      <div class="rule"><span class="rule-icon">↻</span>Unlimited but counted retries</div>
+      <div class="rule"><span class="rule-icon">⏱</span>Fastest team wins</div>
+    </div>
+  </div>
+
+  <div class="preview">
+    <div class="preview-label">5 hidden categories</div>
+    <div class="cat-dots">
+      <div class="cat-dot" style="color:#86d84a;">1</div>
+      <div class="cat-dot" style="color:#7ec8f0;">2</div>
+      <div class="cat-dot" style="color:#b8a9f8;">3</div>
+      <div class="cat-dot" style="color:#f0a86a;">4</div>
+      <div class="cat-dot" style="color:#f09ab8;">5</div>
+    </div>
+  </div>
+
+  <div class="entry-block">
+    <label class="entry-label" for="team-input">Team name</label>
+    <input type="text" id="team-input" class="entry-input" placeholder="The Alpha Agents" maxlength="32" autocomplete="off" autocapitalize="words" />
+    <button class="btn-go" id="start-btn" type="button">Start &rarr;</button>
+    <div class="ready-line"><span class="pulse"></span>Ready to play</div>
+  </div>
+</div>
+
+<!-- GAME -->
+<div id="game-screen" class="screen">
+  <div class="game-bar">
+    <div class="team-pill"><span id="team-display"></span></div>
+    <div class="timer-pill">&#9201; <span class="timer-val" id="timer-display">0:00</span></div>
+  </div>
+  <div class="game-instr">Tap <strong>4 words</strong> that go together, then hit submit.</div>
+  <div id="solved-area"></div>
+  <div class="grid" id="grid"></div>
+  <div class="retry-bar">RETRIES <span class="retry-count" id="retry-count">0</span></div>
+  <div class="actions">
+    <button class="btn" id="shuffle-btn" type="button">Shuffle</button>
+    <button class="btn" id="deselect-btn" type="button">Clear</button>
+    <button class="btn btn-primary" id="submit-btn" type="button">Submit</button>
+  </div>
+</div>
+
+<!-- RESULT -->
+<div id="result-screen" class="screen">
+  <div class="result-hero">
+    <div class="result-content">
+      <div class="result-emoji" id="result-emoji">&#127881;</div>
+      <div class="result-team" id="result-team"></div>
+      <div class="result-line" id="result-line"></div>
+    </div>
+  </div>
+  <div class="stats-grid">
+    <div class="stat-card"><div class="stat-label">Start time</div><div class="stat-value" id="stat-start"></div></div>
+    <div class="stat-card"><div class="stat-label">End time</div><div class="stat-value" id="stat-end"></div></div>
+    <div class="stat-card"><div class="stat-label">Duration</div><div class="stat-value" id="stat-dur"></div></div>
+    <div class="stat-card"><div class="stat-label">Retries</div><div class="stat-value" id="stat-retries"></div></div>
+  </div>
+
+  <div class="screenshot-prompt">
+    <div class="sp-icon">📸</div>
+    <div class="sp-text">
+      <strong>Screenshot this screen</strong>
+      <span>Share it with the facilitator to enter the leaderboard.</span>
+    </div>
+  </div>
+
+  <div class="cats-revealed">
+    <h3>All categories</h3>
+    <div id="result-cats"></div>
+  </div>
+</div>
+</div>
+
+<script>
+(function(){
+  var CATEGORIES = [
+    {label:"⚡ Things that can be 'charged'",color:"#0d2410",textColor:"#86d84a",words:["BATTERY","CREDIT CARD","BULL","LAWSUIT"]},
+    {label:"👤 Famous Johns",color:"#0d1e33",textColor:"#7ec8f0",words:["LENNON","WAYNE","WICK","OLIVER"]},
+    {label:"⚽ Words that pair with 'ball'",color:"#180f38",textColor:"#b8a9f8",words:["BASKET","FIRE","CANNON","ODD"]},
+    {label:"🐟 Things with scales",color:"#2e1a10",textColor:"#f0a86a",words:["FISH","DRAGON","PIANO","JUSTICE"]},
+    {label:"🔢 Homophones of numbers — tricky wordplay",color:"#2a1020",textColor:"#f09ab8",words:["ATE","WON","FOR","TOO"]}
+  ];
+
+  // ── ONE-PLAY-PER-DEVICE LOCK ──
+  var GAME_KEY = "st_connections_test_2026";
+  function hasPlayed(){ try { return !!localStorage.getItem(GAME_KEY); } catch(e){ return false; } }
+  function savePlayResult(data){ try { localStorage.setItem(GAME_KEY, JSON.stringify(data)); } catch(e){} }
+  function getPreviousResult(){ try { return JSON.parse(localStorage.getItem(GAME_KEY) || "null"); } catch(e){ return null; } }
+  var teamName="",selected=[],solved=[],retries=0;
+  var startTime=null,endTime=null,timerInterval=null,gameWords=[];
+  function $(id){return document.getElementById(id);}
+  function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var tmp=a[i];a[i]=a[j];a[j]=tmp;}}
+  function buildWords(){gameWords=[];CATEGORIES.forEach(function(c){c.words.forEach(function(w){gameWords.push({word:w,cat:c.label});});});shuffle(gameWords);}
+  function show(id){var screens=document.querySelectorAll(".screen");for(var i=0;i<screens.length;i++)screens[i].classList.remove("active");$(id).classList.add("active");}
+  function toast(msg,dur){if(!dur)dur=1600;var t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(t._t);t._t=setTimeout(function(){t.classList.remove("show");},dur);}
+  function fmtTime(d){return Math.floor(d/60)+":"+String(d%60).padStart(2,"0");}
+  function fmtClock(ts){return new Date(ts).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit",second:"2-digit"});}
+  function renderGrid(){
+    var g=$("grid");g.innerHTML="";
+    var unsolved=gameWords.filter(function(w){return !solved.some(function(s){return s.words.indexOf(w.word)>=0;});});
+    unsolved.forEach(function(item){
+      var t=document.createElement("div");
+      t.className="tile"+(selected.indexOf(item.word)>=0?" selected":"");
+      t.textContent=item.word;
+      t.setAttribute("data-word",item.word);
+      g.appendChild(t);
+    });
+  }
+  document.addEventListener("click",function(e){
+    var tile=e.target.closest&&e.target.closest(".tile");
+    if(!tile)return;
+    var word=tile.getAttribute("data-word");if(!word)return;
+    var idx=selected.indexOf(word);
+    if(idx>=0){selected.splice(idx,1);tile.classList.remove("selected");}
+    else{if(selected.length>=4)return;selected.push(word);tile.classList.add("selected");}
+  });
+  function renderSolved(){
+    $("solved-area").innerHTML=solved.map(function(cat){
+      return '<div class="solved-banner" style="background:'+cat.color+';border:0.5px solid '+cat.textColor+'66;">'+
+        '<div class="cat-label" style="color:'+cat.textColor+';">'+cat.label+'</div>'+
+        '<div class="cat-words" style="color:'+cat.textColor+';">'+cat.words.join(" &middot; ")+'</div></div>';
+    }).join("");
+  }
+  function updateRetries(){$("retry-count").textContent=retries;}
+  function submitGuess(){
+    if(selected.length!==4){toast("Pick 4 words!");return;}
+    var cat=CATEGORIES.filter(function(c){return selected.every(function(w){return c.words.indexOf(w)>=0;});})[0];
+    if(cat){
+      solved.push(cat);selected=[];renderSolved();
+      if(solved.length===CATEGORIES.length){endGame(true);return;}
+      toast("Correct!");renderGrid();
+    } else {
+      var oneAway=CATEGORIES.filter(function(c){return selected.filter(function(w){return c.words.indexOf(w)>=0;}).length===3;})[0];
+      retries++;updateRetries();
+      var tiles=$("grid").querySelectorAll(".tile");
+      for(var i=0;i<tiles.length;i++){
+        if(selected.indexOf(tiles[i].getAttribute("data-word"))>=0){
+          (function(t){t.classList.add("shake");setTimeout(function(){t.classList.remove("shake");},400);})(tiles[i]);
+        }
+      }
+      toast(oneAway?"One away...":"Not quite!");selected=[];renderGrid();
+    }
+  }
+  function endGame(won){
+    clearInterval(timerInterval);
+    endTime=Date.now();
+    var elapsed=Math.floor((endTime-startTime)/1000);
+    $("result-emoji").textContent=won?"\uD83C\uDFC6":"\uD83E\uDDE9";
+    $("result-team").textContent=teamName;
+    $("result-line").textContent=won?"Cracked all 5 categories!":"Game over &mdash; great effort!";
+    $("stat-start").textContent=fmtClock(startTime);
+    $("stat-end").textContent=fmtClock(endTime);
+    $("stat-dur").textContent=fmtTime(elapsed);
+    $("stat-retries").textContent=retries;
+    $("result-cats").innerHTML=CATEGORIES.map(function(cat){
+      var wasSolved=solved.some(function(s){return s.label===cat.label;});
+      return '<div class="solved-banner" style="background:'+cat.color+';border:0.5px solid '+cat.textColor+'66;margin-bottom:6px;opacity:'+(wasSolved?1:0.5)+';">'+
+        '<div class="cat-label" style="color:'+cat.textColor+';">'+cat.label+' '+(wasSolved?"\u2713":"")+'</div>'+
+        '<div class="cat-words" style="color:'+cat.textColor+';">'+cat.words.join(" &middot; ")+'</div></div>';
+    }).join("");
+    // Save the play result so this device can't replay
+    savePlayResult({
+      team: teamName,
+      start: fmtClock(startTime),
+      end: fmtClock(endTime),
+      duration: fmtTime(elapsed),
+      retries: retries,
+      won: won
+    });
+    show("result-screen");
+  }
+  function startGame(){
+    teamName=$("team-input").value.trim()||"Team 1";
+    selected=[];solved=[];retries=0;buildWords();
+    $("team-display").textContent=teamName;
+    renderSolved();renderGrid();updateRetries();
+    show("game-screen");
+    startTime=Date.now();
+    clearInterval(timerInterval);
+    timerInterval=setInterval(function(){
+      $("timer-display").textContent=fmtTime(Math.floor((Date.now()-startTime)/1000));
+    },1000);
+  }
+  $("start-btn").addEventListener("click",function(){
+    if(hasPlayed()){
+      var prev=getPreviousResult();
+      if(prev){
+        $("result-emoji").textContent=prev.won?"\uD83C\uDFC6":"\uD83E\uDDE9";
+        $("result-team").textContent=prev.team;
+        $("result-line").textContent="You've already played! Here's your result:";
+        $("stat-start").textContent=prev.start;
+        $("stat-end").textContent=prev.end;
+        $("stat-dur").textContent=prev.duration;
+        $("stat-retries").textContent=prev.retries;
+        $("result-cats").innerHTML='<div style="text-align:center;padding:1rem;color:rgba(255,255,255,0.5);font-size:13px;">One play per device — submit this result to the facilitator.</div>';
+        show("result-screen");
+      }
+      return;
+    }
+    if(!$("team-input").value.trim()){toast("Enter a team name!");return;}
+    startGame();
+  });
+  $("team-input").addEventListener("keydown",function(e){if(e.key==="Enter")$("start-btn").click();});
+  $("shuffle-btn").addEventListener("click",function(){shuffle(gameWords);renderGrid();});
+  $("deselect-btn").addEventListener("click",function(){selected=[];renderGrid();});
+  $("submit-btn").addEventListener("click",submitGuess);
+
+  // On page load — if already played, show their result instead of the entry screen
+  if(hasPlayed()){
+    var prev=getPreviousResult();
+    if(prev){
+      $("result-emoji").textContent=prev.won?"\uD83C\uDFC6":"\uD83E\uDDE9";
+      $("result-team").textContent=prev.team;
+      $("result-line").textContent="You've already played! Here's your result:";
+      $("stat-start").textContent=prev.start;
+      $("stat-end").textContent=prev.end;
+      $("stat-dur").textContent=prev.duration;
+      $("stat-retries").textContent=prev.retries;
+      $("result-cats").innerHTML='<div style="text-align:center;padding:1rem;color:rgba(255,255,255,0.5);font-size:13px;">One play per device — submit this result to the facilitator.</div>';
+      show("result-screen");
+    }
+  }
+})();
+</script>
+</body>
+</html>
